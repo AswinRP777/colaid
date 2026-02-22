@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COLAID — Project Overview</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm; }
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2 { page-break-before: always; }
+    h2:first-of-type { page-break-before: avoid; }
+    pre, table, blockquote, .diagram-container { page-break-inside: avoid; }
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 11pt; line-height: 1.7; color: #1e293b;
+    background: #fff; max-width: 210mm; margin: 0 auto; padding: 24px 32px;
+  }
+  h1 { font-size: 28pt; font-weight: 800; color: #0f172a; margin-bottom: 4px; letter-spacing: -0.5px; border-bottom: 3px solid #3b82f6; padding-bottom: 12px; }
+  h2 { font-size: 18pt; font-weight: 700; color: #1e40af; margin-top: 36px; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 2px solid #dbeafe; }
+  h3 { font-size: 14pt; font-weight: 600; color: #1e3a5f; margin-top: 24px; margin-bottom: 10px; }
+  h4 { font-size: 11pt; font-weight: 600; color: #334155; margin-top: 18px; margin-bottom: 8px; }
+  p { margin-bottom: 12px; text-align: justify; hyphens: auto; }
+  h1 + h3 { font-size: 12pt; font-weight: 400; font-style: italic; color: #64748b; margin-top: -2px; margin-bottom: 20px; border: none; }
+  hr { border: none; border-top: 1.5px solid #e2e8f0; margin: 28px 0; }
+  strong { font-weight: 600; color: #0f172a; }
+  em { font-style: italic; color: #475569; }
+  a { color: #2563eb; text-decoration: none; }
+  ul, ol { margin-bottom: 12px; padding-left: 24px; }
+  li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 10pt; }
+  thead th { background: #1e40af; color: #fff; font-weight: 600; padding: 10px 12px; text-align: left; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.5px; }
+  tbody td { padding: 8px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  code { font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #f1f5f9; color: #be185d; padding: 2px 5px; border-radius: 4px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; margin: 16px 0; font-size: 9pt; line-height: 1.5; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  blockquote { border-left: 4px solid #3b82f6; background: #eff6ff; padding: 12px 16px; margin: 16px 0; border-radius: 0 6px 6px 0; font-size: 10.5pt; color: #1e3a5f; }
+  blockquote p { margin-bottom: 4px; }
+  .diagram-container {
+    margin: 24px 0; padding: 16px;
+    background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .diagram-title {
+    text-align: center; font-size: 11pt; font-weight: 600; color: #334155;
+    margin-bottom: 12px; letter-spacing: 0.3px;
+  }
+  .footer {
+    margin-top: 40px; padding-top: 16px; border-top: 1px solid #e2e8f0;
+    text-align: center; font-size: 9pt; color: #94a3b8;
+  }
+</style>
+</head>
+<body>
+<h1 id="colaid-color-aid-for-the-visually-different">COLAID — Color Aid for the Visually Different</h1>
+<h3 id="smart-eyewear-mobile-app-cloud-backend-for-color-vision-deficiency-assistance"><em>Smart Eyewear + Mobile App + Cloud Backend for Color Vision Deficiency Assistance</em></h3>
+<hr />
+<h2 id="1-the-problem-were-solving">1. The Problem We're Solving</h2>
+<p>Color Vision Deficiency — commonly called "color blindness" — is one of the most widespread yet invisible disabilities in the world. Roughly 300 million people globally live with it: about 8% of all men and 0.5% of women. The condition comes in three primary forms. <strong>Protanopia</strong> and <strong>deuteranopia</strong> both fall under the red–green confusion umbrella, where reds, greens, oranges, and browns can blur into each other. <strong>Tritanopia</strong> is rarer and affects the blue–yellow axis, making blues and greens hard to distinguish and causing yellows and violets to merge.</p>
+<p>The daily impact is more than an inconvenience. A person with protanopia might not see a red warning light or a ripe tomato. Someone with deuteranopia might struggle with traffic signals, color-coded transit maps, or matching their clothes. A tritanopic individual might confuse blue and green bottles in a medicine cabinet. These are safety issues, social frustrations, and barriers to independence.</p>
+<p><strong>Colaid</strong> was built to address this gap. It is a complete three-tier assistive technology system that detects color confusion in real time through smart eyewear, provides spoken color identification through earphones, and offers camera-based color correction through a mobile app — all backed by a cloud engine that performs scientifically accurate color transformation.</p>
+<hr />
+<h2 id="2-how-the-system-is-architected">2. How the System is Architected</h2>
+<p>Colaid is designed as three interconnected layers, each handling a specific aspect of the problem.</p>
+<p>The <strong>first tier</strong> is the smart eyewear itself — a pair of glasses fitted with an ESP32 microcontroller and a color sensor. This hardware lives on the user's face, continuously reading the color of whatever is in front of the sensor. When it detects a color that the user's specific type of CVD would make hard to distinguish, it immediately buzzes the piezo buzzer in a pattern that communicates the severity of the confusion. It can also stream alert tones and confirmation chirps directly to TWS (true wireless stereo) earphones like Lenskart Phonic glasses using Bluetooth A2DP audio.</p>
+<p>The <strong>second tier</strong> is a Flutter mobile application that acts as the command center. It connects to the eyewear over Bluetooth Low Energy, runs an Ishihara screening test to determine the user's CVD type, lets them aim their phone camera at the world and see colors corrected in real time, and provides a rich set of accessibility controls — dark mode, adjustable font size, high contrast, and audio alerts that speak color names through the phone speaker or TWS earphones.</p>
+<p>The <strong>third tier</strong> is a Python Flask web server running in the cloud. When the app needs to process an image — applying scientifically accurate color correction using the Brettel/Viénot daltonization model — it uploads the photo to this backend. The server performs the heavy linear-algebra-based color transformation using OpenCV and NumPy, then returns the corrected image. This tier also handles user authentication and data storage in MongoDB Atlas.</p>
+<p>These three tiers communicate through two protocols: <strong>BLE UART</strong> (Bluetooth Low Energy using the Nordic UART Service) carries commands and color data between the phone and eyewear, while <strong>HTTP REST</strong> carries images and authentication between the phone and the cloud backend.</p>
+<hr />
+<h2 id="3-tier-1-the-smart-eyewear-firmware">3. Tier 1 — The Smart Eyewear Firmware</h2>
+<p>The firmware file, <a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid_firmware/colaid_firmware.ino">colaid_firmware.ino</a>, spans 1,669 lines of Arduino C++ and is the beating heart of the wearable device. It orchestrates everything that happens on the glasses: reading color data from the sensor, figuring out what color it is, deciding whether that color is one the user would struggle with, and providing immediate feedback through buzzer alerts and BLE notifications.</p>
+<h3 id="31-the-hardware">3.1 The Hardware</h3>
+<p>The ESP32 microcontroller sits at the center, driving all peripherals. A color sensor — either the TCS3200 (a lower-cost digital sensor that outputs pulse frequencies proportional to color intensity) or the TCS34725 (a higher-precision I2C sensor from Adafruit with built-in IR filtering) — is mounted on the eyewear frame, pointed outward to sample whatever the user is looking at. A piezo buzzer is connected to GPIO 13, driven by the ESP32's LEDC PWM peripheral for precise frequency and duration control. The built-in blue LED on GPIO 2 serves as a status indicator: it blinks fast when no phone is connected, blinks slowly when one or two phones are paired, and stays solid when all connection slots are full.</p>
+<p>The firmware supports both sensor types through a compile-time constant called <code>SENSOR_TYPE</code>. Setting it to 1 selects the TCS34725 (communicating over I2C on SDA pin 21 and SCL pin 22), while setting it to 2 selects the TCS3200 (using digital GPIO pins 25, 26, 27, 14 for the frequency-scaling select lines, and pin 35 for the pulse output). This means the same firmware codebase works with either sensor — useful during prototyping when hardware might change.</p>
+<h3 id="32-how-color-sensing-works">3.2 How Color Sensing Works</h3>
+<p>Every cycle of the main loop, the firmware reads the sensor not once, but five times in rapid succession (every 15 milliseconds), then averages the results. This multi-sample averaging is critical because physical color sensors are noisy — a single reading might fluctuate due to ambient light changes, sensor jitter, or slight movements of the glasses on the user's face. Averaging five samples significantly smooths out these fluctuations.</p>
+<p>For the TCS34725, the raw red, green, blue, and clear channel values are read via I2C. The clear channel represents overall light intensity, so each color channel is normalized by dividing by the clear value and scaling to the 0–255 range. For the TCS3200, the sensor outputs pulse frequencies — lower frequency means more of that color — so the firmware uses <code>pulseIn()</code> to measure pulse width for each channel, then maps these values from their calibrated min/max ranges into 0–255 using Arduino's <code>map()</code> function. The TCS3200 readings also receive gamma correction (a power-curve adjustment with γ = 0.6) to better match human color perception.</p>
+<p>On top of all this, calibration multipliers (<code>calR</code>, <code>calG</code>, <code>calB</code>) are applied to every reading. These multipliers are computed through a white-balance calibration procedure: when the user sends the <code>CALIBRATE</code> command from the app, the firmware takes ten sensor readings while pointed at a known white surface, computes the average for each channel, then calculates multipliers that would equalize all three channels. This corrects for manufacturing variations in the sensor, LED aging, and surface distance effects. The calibration is confirmed with a rising three-tone beep (1500→2000→2500 Hz).</p>
+<h3 id="33-classifying-colors-by-name">3.3 Classifying Colors by Name</h3>
+<p>Once the firmware has clean, calibrated RGB values, it converts them to the HSV (Hue, Saturation, Value) color space using the <code>rgbToHSV()</code> function. HSV is far more intuitive than RGB for color classification because hue directly maps to the "name" of a color on the color wheel (0° = red, 120° = green, 240° = blue), saturation tells us how vivid or washed-out the color is, and value tells us how bright or dark it is.</p>
+<p>The <code>getColorNameFromHSV()</code> function then takes these HSV values and walks through a carefully constructed decision tree to assign a human-readable name. The process works in layers:</p>
+<p>First, it checks if the color is <strong>achromatic</strong> — meaning the saturation is below 8%. If so, it classifies purely by brightness into Black, Dark Gray, Gray, Medium Gray, Light Gray, or White. These achromatic colors are the same for everyone regardless of CVD, so they require no special handling.</p>
+<p>Second, for colors with very low saturation (below 20%) but some hue tint, it assigns names like Beige, Cream, Sage, Pale Blue, Lavender, or Blush based on the dominant hue and whether the color is dark or light.</p>
+<p>Third, for fully chromatic colors (saturation above 20%), it classifies by hue range into base names: Red, Red-Orange, Orange, Brown, Gold, Yellow-Orange, Yellow, Olive, Lime, Yellow-Green, Green, Forest Green, Sage, Teal, Cyan, Pale Cyan, Sky Blue, Powder Blue, Blue, Navy, Periwinkle, Indigo, Blue-Violet, Purple, Dark Purple, Lavender, Magenta, Hot Pink, Pink, and Rose. Then it applies modifiers based on saturation and brightness — "Dark" for very low brightness, "Deep" for medium-dark saturated colors, "Vivid" for highly saturated bright colors, and "Pale" for low saturation pastels. Redundant modifiers are avoided (a color already classified as "Navy" won't get a "Dark" prefix).</p>
+<p>This gives the system over 30 distinct color names, providing genuinely useful verbal feedback rather than vague buckets.</p>
+<h3 id="34-the-core-innovation-cvd-confusion-detection">3.4 The Core Innovation: CVD Confusion Detection</h3>
+<p>This is where Colaid's firmware does something that no simple color-naming system can: it <strong>understands what each type of color blindness actually confuses</strong>, and it uses that understanding to warn the user specifically when they're looking at a problematic color.</p>
+<p>The detection is implemented through three dedicated functions — <code>isProtanopiaConfused()</code>, <code>isDeuteranopiaConfused()</code>, and <code>isTritanopiaConfused()</code> — each encoding the confusion zones specific to that type of CVD. Only the function matching the user's diagnosed CVD type (received from the app after the Ishihara test) runs on each cycle.</p>
+<p>Each function divides the entire 360° hue wheel into individual 10–30° segments and checks whether the current color falls into a known confusion zone. For every zone, it assigns a <strong>severity score from 1 to 3</strong>:</p>
+<ul>
+<li>
+<p><strong>Severity 3 (Severe)</strong> means the color is right at the heart of the confusion axis — someone with this CVD type almost certainly cannot distinguish it from another color. For a protanopic person, pure red (0–10°) is severity 3 because it looks identical to dark green. For a tritanopic person, cyan (175–195°) and yellow (45–60°) are severity 3 because they both appear as a similar washed-out gray-green.</p>
+</li>
+<li>
+<p><strong>Severity 2 (Moderate)</strong> marks colors that are significantly affected but might still be partially distinguishable in good lighting or at high saturation. Orange (20–35°) for protanopia falls here — it's confused with yellow-green, but a very vivid orange might still be detectable.</p>
+</li>
+<li>
+<p><strong>Severity 1 (Mild)</strong> flags colors at the edges of confusion zones, where the person might occasionally struggle but can usually tell the difference. Deep red (340–360°) for protanopia is an example — it's harder than normal to see, but not completely invisible.</p>
+</li>
+</ul>
+<p>All three functions share a common safeguard: they immediately return "not confused" for very dark colors (value below 8) and for pure whites (saturation below 5 with value above 85), since these achromatic extremes are identifiable by everyone through brightness cues alone.</p>
+<p>The <strong>protanopia</strong> function covers the red–green confusion axis most aggressively, flagging the entire range from pure red through orange, the greens, and even some purples (which contain red that a protanopic person can't see). The <strong>deuteranopia</strong> function is similar but with subtly different ranges — it's more sensitive in the green-to-cyan range and treats yellows differently, reflecting the distinct perceptual differences between missing L-cones (protanopia) and missing M-cones (deuteranopia). The <strong>tritanopia</strong> function covers a completely different confusion axis — the blues, cyans, violets, and purples on one side, and the yellows and yellow-greens on the other — because tritanopia involves missing S-cones (short wavelength, blue-sensitive).</p>
+<h3 id="35-preventing-false-alarms-stability-filtering">3.5 Preventing False Alarms: Stability Filtering</h3>
+<p>A raw sensor might flicker between "Red" and "Red-Orange" for a borderline color, or briefly read "Green" when the user's head turns past a plant. To prevent the buzzer from firing constantly, the firmware maintains a <strong>circular buffer</strong> of the last five color readings. The <code>updateColorHistory()</code> function stores each new reading in this buffer and counts how many of the five slots contain the same color name. Only when at least three of the five agree (the <code>STABILITY_THRESHOLD</code>) is the color considered "stable."</p>
+<p>On top of this, the <code>areColorsSimilar()</code> function checks whether the current stable color is actually different from the last one that triggered feedback. This two-layer approach means the buzzer only fires when the user is looking at a genuinely new, consistently detected color — not when the sensor is oscillating between similar shades.</p>
+<h3 id="36-feedback-what-the-user-actually-hears-and-feels">3.6 Feedback: What the User Actually Hears and Feels</h3>
+<p>When a confused color is detected (new, stable, and matching the user's CVD profile), the buzzer sounds with a pattern that communicates how severe the confusion is. The firmware uses ESP32's LEDC PWM driver to generate crisp, sharp tones at the buzzer:</p>
+<p>A <strong>severity 1</strong> color triggers a single short beep at 2000 Hz for 120 milliseconds — a quick, gentle alert that says "this color might be tricky." A <strong>severity 2</strong> color plays two beeps at 3000 Hz for 150 milliseconds each, with 80ms gaps between them — a more attention-grabbing warning. A <strong>severity 3</strong> color fires three rapid beeps at 4000 Hz for 180 milliseconds each — an unmistakable alert that says "this is a color you absolutely cannot distinguish."</p>
+<p>The firmware also generates pleasant musical melodies for connection events. When a phone connects successfully, it plays a C5→E5→G5 ascending major triad (a cheerful "connected!" sound). When all phones disconnect, it plays the reverse — G5→E5→C5 — a descending triad that signals disconnection. A tiny 50ms chirp at C5 acknowledges every incoming BLE command. And when a visible (non-problematic) color is newly detected, an optional soft chirp at A4 gives the user gentle confirmation without being intrusive.</p>
+<h3 id="37-bluetooth-low-energy-communication">3.7 Bluetooth Low Energy Communication</h3>
+<p>The ESP32 advertises itself as a BLE peripheral named <code>"Colaid"</code> using the Nordic UART Service (NUS), which is a de-facto standard for BLE serial communication. It creates two characteristics: a <strong>TX characteristic</strong> (UUID ending in <code>...0003</code>) that sends notifications to the phone (color data and TWS status), and an <strong>RX characteristic</strong> (UUID ending in <code>...0002</code>) that receives commands from the phone.</p>
+<p>When the phone app receives data on the TX characteristic, it gets messages in a simple text protocol. Colors are sent as <code>"CONFUSED:Vivid Red"</code> or <code>"VISIBLE:Forest Green"</code>, and TWS status updates arrive as <code>"TWS:CONNECTED"</code>, <code>"TWS:DISCONNECTED"</code>, or <code>"TWS:VOL:85"</code>.</p>
+<p>Commands coming in from the phone the other direction include the CVD type setting (<code>"protanopia"</code>, <code>"deuteranopia"</code>, <code>"tritanopia"</code>, or <code>"none"</code> — with legacy single-character aliases <code>P</code>, <code>D</code>, <code>T</code>, <code>N</code> for backward compatibility), audio toggle commands (<code>"AUDIO_ON"</code>, <code>"AUDIO_OFF"</code>), the calibration trigger (<code>"CALIBRATE"</code>), and a full suite of TWS earphone management commands (<code>"TWS_STATUS"</code>, <code>"TWS_VOL:85"</code>, <code>"TWS_DISCONNECT"</code>, <code>"TWS_RECONNECT"</code>, <code>"TWS_TEST"</code>).</p>
+<p>The firmware supports <strong>up to three simultaneous BLE connections</strong>, tracked by a <code>connectedCount</code> variable. When a device connects, the count increments and the firmware continues advertising if slots are available. When a device disconnects and the count drops to zero, the firmware enters a <strong>disconnect alarm mode</strong> — a repeating disconnection beep every 3 seconds for 30 seconds — to alert the user that they've lost their assistive connection.</p>
+<h3 id="38-a2dp-dual-mode-audio">3.8 A2DP Dual-Mode Audio</h3>
+<p>When compiled with <code>A2DP_ENABLED</code>, the ESP32 runs in a remarkable dual Bluetooth mode: BLE for phone communication and Classic Bluetooth A2DP Source for streaming audio to TWS earphones. The A2DP channel generates sine-wave PCM samples through the <code>enqueueTone()</code> function — this is literally synthesizing audio on the microcontroller and streaming it as music to the earphones. The ESP32 scans for devices matching the target TWS name (e.g., "Lenskart Phonic") and automatically reconnects if the connection is lost.</p>
+<p>This means the user can hear buzzer-like tones directly in their earphones, even in noisy environments where a piezo buzzer on the glasses frame might be inaudible.</p>
+<hr />
+<h2 id="4-hardware-design-pcb-schematic">4. Hardware Design &amp; PCB Schematic</h2>
+<p>The Colaid eyewear is not just firmware — it is a complete custom circuit built on a standard 7 × 9 cm zero-PCB (perfboard). This section describes the power supply chain, the physical pin mapping between every component and the ESP32, the Bill of Materials, and the perfboard layout guidelines for assembling the hardware.</p>
+<h3 id="41-power-supply-architecture">4.1 Power Supply Architecture</h3>
+<p>The entire system runs on a <strong>2S Li-Ion battery pack</strong> — two 18650 cells wired in series, producing a nominal voltage of 7.4V with a capacity of 2000–3000 mAh depending on the cells used. This voltage is far too high for the ESP32 (which requires 5V at the VIN pin), so the battery's positive terminal first passes through an <strong>SPST toggle or slide switch</strong> (SW1) that serves as the master ON/OFF control, and then into an <strong>LM2596 DC-DC buck converter module</strong>. The LM2596 is an adjustable step-down regulator with an onboard potentiometer — this potentiometer <strong>must</strong> be adjusted to output exactly 5V and verified with a multimeter before connecting the ESP32 or any other component, as an incorrect setting could permanently damage the microcontroller.</p>
+<p>The LM2596's regulated 5V output feeds into a common <strong>5V power rail</strong> that runs across the top of the perfboard. Every component that needs power taps into this rail: the ESP32's VIN pin (Pin 38), the TCS3200 color sensor's VCC pin, and the buzzer module's VCC pin. A parallel <strong>GND rail</strong> runs beside it, connecting the battery negative terminal, the LM2596 OUT−, and all component ground pins together through a common copper trace.</p>
+<p>The power chain flows as: <strong>Battery (+) → Switch → LM2596 IN+ → [Buck Conversion] → LM2596 OUT+ → 5V Rail → All Components</strong>. The battery's negative terminal connects directly to the LM2596 IN− and the shared GND rail without going through the switch.</p>
+<p><strong>Power budget:</strong> The ESP32 draws approximately 240 mA during active BLE + WiFi operation, the TCS3200 sensor draws roughly 2 mA, and the passive piezo buzzer draws about 30 mA when sounding. Total active consumption is approximately 272 mA, giving an estimated runtime of <strong>6–7 hours</strong> on a 2000 mAh battery pack — more than sufficient for a full day of intermittent use.</p>
+<h3 id="42-esp32-pin-mapping">4.2 ESP32 Pin Mapping</h3>
+<p>The project uses the <strong>ESP32-WROOM-32 DevKit V1</strong> in its 38-pin configuration. Of these 38 pins, the firmware actively uses 8 GPIO pins for peripherals, 2 power pins (VIN and GND), and leaves 6 pins reserved for internal flash (GPIO 6–11, which must never be used). The remaining pins are available for future expansion.</p>
+<p><strong>TCS3200 Color Sensor — 8 connections:</strong></p>
+<table>
+<thead>
+<tr>
+<th>TCS3200 Pin</th>
+<th>Function</th>
+<th>ESP32 GPIO</th>
+<th>Direction</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td>Power</td>
+<td>5V Rail</td>
+<td>—</td>
+<td>Red wire</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>Ground</td>
+<td>GND Rail</td>
+<td>—</td>
+<td>Black wire</td>
+</tr>
+<tr>
+<td>OE</td>
+<td>Output Enable</td>
+<td>GND (tied low)</td>
+<td>—</td>
+<td>Active LOW — always enabled</td>
+</tr>
+<tr>
+<td>S0</td>
+<td>Frequency Scaling</td>
+<td>GPIO 18 (Pin 29)</td>
+<td>OUT</td>
+<td>Set HIGH for 100% scaling</td>
+</tr>
+<tr>
+<td>S1</td>
+<td>Frequency Scaling</td>
+<td>GPIO 19 (Pin 30)</td>
+<td>OUT</td>
+<td>Set LOW for 20% scaling</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Photodiode Select</td>
+<td>GPIO 21 (Pin 32)</td>
+<td>OUT</td>
+<td>Selects R/G/B/Clear filter</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Photodiode Select</td>
+<td>GPIO 22 (Pin 35)</td>
+<td>OUT</td>
+<td>Selects R/G/B/Clear filter</td>
+</tr>
+<tr>
+<td>OUT</td>
+<td>Frequency Output</td>
+<td>GPIO 23 (Pin 36)</td>
+<td>IN</td>
+<td>Square wave — freq ∝ light</td>
+</tr>
+</tbody>
+</table>
+<p>The S0/S1 pair controls frequency scaling (S0=HIGH, S1=LOW gives 20% output scaling, keeping the frequency measurable with <code>pulseIn()</code>). The S2/S3 pair selects the photodiode filter array: (L,L) = Red, (L,H) = Blue, (H,L) = Clear, (H,H) = Green. The OUT pin outputs a square wave whose frequency is proportional to the light intensity on the selected color channel.</p>
+<p><strong>Buzzer Module — 3 connections:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Buzzer Pin</th>
+<th>Function</th>
+<th>ESP32 GPIO</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIG (+)</td>
+<td>PWM Signal</td>
+<td>GPIO 4 (Pin 25)</td>
+<td><code>ledcWriteTone()</code> driven</td>
+</tr>
+<tr>
+<td>VCC</td>
+<td>Power</td>
+<td>5V Rail</td>
+<td>Red wire</td>
+</tr>
+<tr>
+<td>GND (−)</td>
+<td>Ground</td>
+<td>GND Rail</td>
+<td>Black wire</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>passive</strong> piezo buzzer is required (not active) because the firmware generates variable-frequency tones using the ESP32's LEDC PWM peripheral. An active buzzer would produce only a single fixed tone regardless of the PWM frequency.</p>
+<p><strong>ESP32 Power — 2 connections:</strong></p>
+<table>
+<thead>
+<tr>
+<th>ESP32 Pin</th>
+<th>Connected To</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VIN (Pin 38)</td>
+<td>LM2596 OUT+ (5V)</td>
+<td>Regulated 5V input</td>
+</tr>
+<tr>
+<td>GND (Pin 14 &amp; Pin 37)</td>
+<td>GND Rail</td>
+<td>Both ground pins connected</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reserved / Unused pins:</strong> GPIO 6–11 (Pins 16–21) are connected to the ESP32's internal flash memory and must never be used for external peripherals. GPIO 0 (Pin 24) has an internal pull-up and must remain HIGH during boot. GPIO 12 (Pin 13) must be LOW at boot. All other GPIO pins (32, 33, 25, 26, 27, 14, 13, 5, 16, 17, 2, 15) are available for future expansion such as additional sensors, displays, or buttons.</p>
+<h3 id="43-bill-of-materials">4.3 Bill of Materials</h3>
+<table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Component</th>
+<th>Part / Value</th>
+<th>Qty</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U1</td>
+<td>Microcontroller</td>
+<td>ESP32-WROOM-32 DevKit V1 (38-pin)</td>
+<td>1</td>
+<td>BLE + optional A2DP</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>Color Sensor</td>
+<td>TCS3200 RGB Sensor Module</td>
+<td>1</td>
+<td>8×8 photodiode array, off-board</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>Voltage Regulator</td>
+<td>LM2596 DC-DC Buck Converter Module</td>
+<td>1</td>
+<td>Adjust potentiometer → 5V</td>
+</tr>
+<tr>
+<td>BZ1</td>
+<td>Buzzer</td>
+<td>Passive Piezo Buzzer (5V)</td>
+<td>1</td>
+<td>Variable-frequency tones</td>
+</tr>
+<tr>
+<td>BT1</td>
+<td>Battery</td>
+<td>2× 18650 Li-Ion 3.7V (series = 7.4V)</td>
+<td>1</td>
+<td>2000+ mAh, with protection circuit</td>
+</tr>
+<tr>
+<td>SW1</td>
+<td>Power Switch</td>
+<td>SPST Toggle or Slide Switch</td>
+<td>1</td>
+<td>In series with battery positive</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-zero-pcb-perfboard-layout">4.4 Zero-PCB (Perfboard) Layout</h3>
+<p>The circuit is assembled on a standard <strong>7 × 9 cm</strong> (70 × 90 mm) zero-PCB with 2.54 mm pitch holes, approximately 24 × 33 holes. The layout is organized into four zones:</p>
+<p><strong>Top zone — Power section:</strong> The LM2596 buck module (43 × 21 mm footprint) sits at the top-left corner, with the ON/OFF switch immediately to its right. The 5V and GND power rails run horizontally across the full width of the board just below this zone, created by continuous solder bridges across two full rows. Every component's power connection taps into these shared rails.</p>
+<p><strong>Center zone — ESP32:</strong> The ESP32 DevKit V1 (51 × 25.5 mm, 2 rows of 19 pins) is mounted centrally using two 19-pin female headers soldered to the board. Using female headers rather than soldering the ESP32 directly allows easy removal for reprogramming, debugging, or replacement. The module occupies roughly 19 × 10 holes.</p>
+<p><strong>Left edge — TCS3200 header:</strong> An 8-pin female header connector (or 2 × 4 configuration) is placed on the left edge of the board. The TCS3200 sensor module itself is <strong>not mounted on the PCB</strong> — it sits on the eyewear frame, pointed outward, and connects back to the board via ribbon cable or Dupont jumper wires. This off-board mounting is essential because the sensor needs to face the environment, not the circuit board.</p>
+<p><strong>Right side — Buzzer:</strong> The passive piezo buzzer (12 mm diameter, 2 lead holes at 7.6 mm spacing) is placed to the right of the ESP32.</p>
+<p><strong>Bottom edge — Battery connector:</strong> A 2-pin JST-PH connector provides a detachable connection point for the battery pack, which sits in a separate holder on the eyewear frame arm.</p>
+<h3 id="45-assembly-wiring-tips">4.5 Assembly &amp; Wiring Tips</h3>
+<p>Signal wires should be routed on the <strong>solder side</strong> (bottom) of the perfboard using enameled copper wire or bare wire between pads, keeping the component side clean and organized. The LM2596 switching regulator generates electromagnetic interference (EMI), so it should be placed at the far end of the board, as far from the ESP32's antenna as possible. The total assembled board weight (excluding battery and sensor) is approximately 15–20 grams — light enough for comfortable eyewear integration.</p>
+<p><strong>Critical safety notes:</strong> Always adjust the LM2596 potentiometer and verify 5V output with a multimeter <em>before</em> connecting the ESP32. Never connect the 7.4V battery directly to any component. The TCS3200 operates within its rated 2.7V–5.5V range at 5V, and while its output signal is 5V logic, the ESP32's GPIO pins tolerate 5V input signals despite being 3.3V logic internally.</p>
+<hr />
+<h2 id="5-tier-2-the-flutter-mobile-app">5. Tier 2 — The Flutter Mobile App</h2>
+<p>The mobile application lives in the <a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid/lib/">colaid/lib/</a> directory and is built with Flutter and Dart. It targets both Android and iOS with a single codebase and uses the Provider pattern for state management.</p>
+<h3 id="51-application-entry-and-state-management">5.1 Application Entry and State Management</h3>
+<p>The app begins in <a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid/lib/main.dart">main.dart</a>, which initializes Flutter, loads environment variables from a <code>.env</code> file (containing the backend API URL), initializes Firebase for Google authentication, restores any persisted user session through <code>UserService</code>, and wraps the entire widget tree in a <code>ChangeNotifierProvider</code> that makes <code>ThemeProvider</code> available everywhere.</p>
+<p>The <code>ThemeProvider</code> is the single source of truth for the app's appearance and behavior settings. It manages dark mode, font size scaling (Small, Medium, or Large), contrast mode (Normal or High), the user's CVD type, and whether audio alerts are active. Every time the CVD type changes — whether through the Ishihara test or through manual selection in Settings — it persists the choice to <code>SharedPreferences</code>, notifies all listening widgets to rebuild, and sends the updated CVD profile to the connected eyewear over BLE. This seamless sync between the app and eyewear is handled by a single line in the <code>setCvdType()</code> method: <code>ColaidBluetoothService().sendCVDProfile(type.name)</code>.</p>
+<p>The <code>UserService</code> is a singleton that manages everything related to the currently logged-in user: their email and display name, profile picture path, authentication cookie for the Flask backend, test result history, and an in-app notification system with badge counts. It persists all of this through <code>SharedPreferences</code> so that the user's session survives app restarts. It even maintains a history of the last five email addresses used for login, enabling a convenient autocomplete feature on the sign-in screen.</p>
+<h3 id="52-authentication-two-parallel-systems">5.2 Authentication: Two Parallel Systems</h3>
+<p>Colaid offers users two distinct authentication pathways that coexist in the same app.</p>
+<p>The first is <strong>Google Sign-In</strong> through Firebase Authentication. Tapping the Google button on the login screen launches the native OAuth flow, and on success, Firebase provides the user's email, display name, and profile photo URL. The app stores these via <code>UserService</code> and navigates to the home screen.</p>
+<p>The second is <strong>email/password authentication</strong> through the Flask backend. When a user registers with an email and password, the app sends a POST request to the <code>/register</code> endpoint. The backend hashes the password using Werkzeug's PBKDF2 algorithm and stores the user document in MongoDB Atlas. On subsequent logins, the <code>/login</code> endpoint verifies the password hash and returns a session cookie, which the app stores in <code>UserService</code> and attaches to all subsequent authenticated requests.</p>
+<p>A <strong>guest login</strong> option hits the <code>/guest-login</code> endpoint, creating a temporary session. Guest users can explore the app but with limited functionality — the "Change Password" button in Settings, for example, is automatically disabled when the email is "Guest."</p>
+<h3 id="53-the-ishihara-color-vision-test">5.3 The Ishihara Color Vision Test</h3>
+<p>The <a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid/lib/pages/ishihara_test_page.dart">IshiharaTestPage</a> implements a clinical-style screening test using 17 Ishihara plate images bundled as app assets (numbered <code>Ishihara_01.png</code> through <code>ishihara_17.png</code>). Each plate is a mosaic of colored dots that conceals a number or pattern visible to people with normal color vision but invisible or different-looking to those with specific CVD types.</p>
+<p>When the user starts a test, the app randomly selects 12 of the 17 plates and shuffles their order. For each plate, the full image is displayed prominently on screen, and the user types what number they see (or taps "Can't see" if they can't make out any number). Each answer is compared against the plate's stored correct answer.</p>
+<p>After all 12 plates are completed, the app counts incorrect answers and analyzes which specific plates were missed to classify the CVD type. Plates designed to catch protan confusion contribute to a protanopia score; those targeting deutan confusion contribute to a deuteranopia score; and tritan-targeting plates contribute to a tritanopia score. The highest score determines the diagnosis.</p>
+<p>The result is immediately applied: <code>ThemeProvider.setCvdType()</code> updates the app's color correction filters, persists the choice, and — through the BLE service — sends a single-character code (<code>P</code>, <code>D</code>, <code>T</code>, or <code>N</code>) to the smart eyewear so it can start using the right confusion detection function. The full test result, including every plate shown, every user answer, and the timestamp, is saved to local storage via <code>UserService.saveTestResult()</code>, and can be reviewed later in the Results History page.</p>
+<h3 id="54-camera-based-color-correction">5.4 Camera-Based Color Correction</h3>
+<p>The camera feature provides two distinct modes of color assistance, each optimized for different use cases.</p>
+<h4 id="real-time-video-preview">Real-Time Video Preview</h4>
+<p>The <a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid/lib/pages/live_video_preview_page.dart">LiveVideoPreviewPage</a> applies color correction directly to the live camera feed at 60 frames per second using Flutter's <code>ColorFiltered</code> widget. This widget accepts a 4×5 color transformation matrix — a 20-element array that defines how each output color channel (red, green, blue, alpha) is computed from every input channel plus a constant offset.</p>
+<p>The correction matrices are derived from the same Brettel/Viénot color science used in the backend daltonization algorithm, but simplified into a linear matrix form that can run on the GPU in real time without any server round-trip. For protanopia, the correction matrix adds lost red information into the green and blue channels (specifically, +0.303 red into green and +0.433 red into blue). For deuteranopia, it shifts the other direction (-0.70 from red and +0.70 into green, with similar blue adjustments). For tritanopia, it redistributes blue information into red and green channels.</p>
+<p>What makes the implementation particularly user-friendly is the <strong>intensity slider</strong>: a horizontal slider at the bottom of the screen lets users smoothly adjust the correction strength from 0% (no correction, natural colors) to 100% (full correction). The slider value (0.0–1.0) is mapped to a multiplier (0.0–2.0), and the final matrix is computed as <code>Identity + (Correction × multiplier)</code>. This is important because some users with mild CVD find full correction jarring and prefer a gentler enhancement.</p>
+<p>Three buttons at the bottom let the user quickly switch between protanopia, deuteranopia, and tritanopia modes — useful when demonstrating the feature to others or when exploring what different corrections look like.</p>
+<h4 id="static-image-processing">Static Image Processing</h4>
+<p>The <a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid/lib/pages/image_preview_page.dart">ImagePreviewPage</a> handles photos taken with the camera or selected from the gallery. When the user taps "Enhance Colors," the image is uploaded as multipart form data to the Flask backend's <code>/daltonize</code> endpoint along with the selected defect type. The server returns a color-corrected PNG, which the app displays in a <strong>before-and-after comparison slider</strong> — the <code>BottomSliderCompare</code> widget renders the original and enhanced images layered on top of each other, with a draggable divider that lets the user slide left and right to compare the two versions.</p>
+<p>Both preview modes share a powerful <strong>tap-to-identify</strong> feature: tapping anywhere on the image captures the rendered pixel data by converting the <code>RepaintBoundary</code> widget to a raw image, then reads the RGBA value at the tap coordinates. To reduce noise from individual pixel anomalies, the system averages a 5×5 grid of pixels (25 total) centered on the tap point. The averaged RGB value is then mapped to a descriptive color name using the <code>getColorName()</code> utility function. If audio alerts are enabled in settings, the FlutterTTS engine immediately speaks the color name aloud — and if the phone is paired with TWS earphones, the speech automatically routes through them.</p>
+<h3 id="55-the-bluetooth-service-bridging-phone-and-eyewear">5.5 The Bluetooth Service: Bridging Phone and Eyewear</h3>
+<p>The <a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid/lib/services/bluetooth_service.dart">ColaidBluetoothService</a> is implemented as a singleton — meaning there's exactly one instance shared across the entire app — using the <code>flutter_blue_plus</code> package. This design ensures that no matter which page the user is on, BLE operations go through the same managed connection.</p>
+<p>The service lifecycle begins with requesting Bluetooth and location permissions (required on both Android and iOS for BLE scanning), then initiates a 15-second scan for nearby BLE peripherals. The <a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid/lib/pages/eyewear_page.dart">EyewearPage</a> displays discovered devices in a list, and when the user taps one, the service connects, waits 2 seconds for the connection to stabilize, attempts OS-level bonding (pairing) so the device appears in system Bluetooth settings, then discovers services and subscribes to the TX characteristic's notifications.</p>
+<p>From that point on, every BLE notification from the eyewear arrives as a stream event. The service parses the incoming string and routes it appropriately: messages starting with <code>"TWS:"</code> are handled silently by <code>_handleTwsMessage()</code> (updating the local TWS connection state and volume tracking), while color messages like <code>"CONFUSED:Red"</code> or <code>"VISIBLE:Green"</code> are broadcast on the <code>colorStream</code> for UI display and simultaneously passed to <code>_speakColor()</code>.</p>
+<p>The <code>_speakColor()</code> method is where the audio routing magic happens. It first stops any currently playing speech to prevent overlap, then constructs an appropriate verbal message: for confused colors, it says "Warning. [Color Name]. This color may be hard to distinguish" — a clear, informative alert. For visible colors, it simply says the color name as brief confirmation. On Android, TTS output uses <code>STREAM_MUSIC</code> by default, which automatically routes to any connected Bluetooth audio device. On iOS, the service explicitly configures <code>IosTextToSpeechAudioCategory.playback</code> with <code>allowBluetooth</code> to achieve the same effect. The speech rate is set to 0.45 (slower than the default 0.5) for better clarity through small earphone speakers.</p>
+<p>The service also exposes a complete set of TWS management commands — <code>requestTwsStatus()</code>, <code>setTwsVolume()</code>, <code>disconnectTws()</code>, <code>reconnectTws()</code>, and <code>testTwsTone()</code> — each of which sends the corresponding command string to the ESP32's RX characteristic.</p>
+<h3 id="56-settings-and-accessibility">5.6 Settings and Accessibility</h3>
+<p>The <a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid/lib/pages/settings_page.dart">SettingsPage</a> is a comprehensive 768-line configuration screen organized into themed cards with adaptive light/dark gradients.</p>
+<p>The <strong>Appearance</strong> card provides a dark mode toggle. The <strong>Color Vision Settings</strong> card lets users manually override their CVD type with a dropdown that includes descriptive text for each option (e.g., "Difficulty distinguishing red and green colors — missing L-cones" for protanopia). This is useful when a user has been previously diagnosed by an ophthalmologist and wants to skip the Ishihara test.</p>
+<p>The <strong>Accessibility</strong> card offers three controls: an audio alerts toggle that enables or disables TTS color announcements, a font size selector (Small, Medium, or Large) that adjusts text scaling app-wide, and a contrast mode switcher between Normal and High Contrast for users with additional visual needs.</p>
+<p>The <strong>Account</strong> card provides sign-out functionality, a change password form with thorough validation (minimum 8 characters, must include uppercase, lowercase, digit, and special character, blocks common weak passwords like "password123" and all-same-character strings), and an account deletion option with confirmation dialog.</p>
+<p>The <strong>Eyewear Connection</strong> card provides a quick-access button to the BLE connection management page. And a <strong>Reset to Default</strong> button at the bottom clears all customizations back to factory settings.</p>
+<h3 id="57-the-home-page-dashboard">5.7 The Home Page Dashboard</h3>
+<p>The <a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid/lib/pages/home_page.dart">HomePage</a> serves as the app's main hub. The bottom navigation bar provides three tabs: a Dashboard with quick-access cards for core features (start Ishihara test, open camera, view test history, connect eyewear), a Test tab for quick access to the screening function, and a Profile tab displaying user information.</p>
+<p>A navigation drawer provides access to auxiliary pages: Settings, Legend (a reference page showing what colors look like under different CVD corrections), Saved Images, and About. The app bar includes a notification bell with a badge count (tracking login events, test completions, and profile changes) and a sign-out button.</p>
+<p>On first launch or when the eyewear is not connected, the dashboard displays a prominent prompt to connect the smart glasses, guiding new users through the setup flow.</p>
+<hr />
+<h2 id="6-tier-3-the-flask-cloud-backend">6. Tier 3 — The Flask Cloud Backend</h2>
+<p>The backend lives in three Python files within the <a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid_backend/">colaid_backend/</a> directory.</p>
+<h3 id="61-the-flask-server">6.1 The Flask Server</h3>
+<p><a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid_backend/app.py">app.py</a> is the main entry point — a Flask application that sets up MongoDB Atlas connection (using PyMongo with TLS certificate verification via the <code>certifi</code> bundle), configures Flask-Login for session management, and defines seven REST API endpoints.</p>
+<p>The <code>/register</code> endpoint accepts a JSON body with email and password, hashes the password using Werkzeug's PBKDF2 algorithm, stores the user document in MongoDB, and returns a session cookie. The <code>/login</code> endpoint verifies credentials against the stored hash. The <code>/logout</code> endpoint clears the session. The <code>/reset-password</code> endpoint allows authenticated users to change their password. The <code>/delete-account</code> endpoint removes the user document from MongoDB entirely. And <code>/guest-login</code> creates a temporary session with the email set to "Guest."</p>
+<p>The <code>/daltonize</code> endpoint is the most computationally significant: it accepts a multipart file upload (the image) and a form field specifying the defect type, passes them to the daltonization engine, and returns the corrected image as a PNG byte stream. After processing, it cleans up temporary files from disk.</p>
+<h3 id="62-the-daltonization-engine">6.2 The Daltonization Engine</h3>
+<p><a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid_backend/daltonize.py">daltonize.py</a> implements the scientifically rigorous Brettel/Viénot daltonization algorithm. This is not a simple hue-shift or color swap — it is a perceptual model that simulates what a CVD person sees, calculates what color information they're missing, and redistributes that lost information into channels they can perceive.</p>
+<p>The process works in six stages. First, the input sRGB image is <strong>linearized</strong> by applying inverse gamma correction — this converts the perceptually-uniform sRGB encoding back to physical linear light intensities. The formula is <code>c/12.92</code> for small values (≤ 0.04045) and <code>((c+0.055)/1.055)^2.4</code> for larger values.</p>
+<p>Second, a <strong>CVD simulation matrix</strong> (a 3×3 matrix specific to each deficiency type) is applied to every pixel. For protanopia, this matrix zeros out the L-cone contribution and redistributes it across the M and S cones, effectively showing what a protanopic person would see. For deuteranopia, it zeros M-cone contribution; for tritanopia, S-cone contribution.</p>
+<p>Third, the algorithm computes the <strong>error</strong>: the difference between the original linear RGB values and the simulated ones. This error represents the color information that the CVD person is missing.</p>
+<p>Fourth, that error is <strong>redistributed</strong> into color channels that the person can still perceive. For a protanopic person who can't see certain reds, the lost red information is shifted into blue and green channels where they can detect it.</p>
+<p>Fifth, the redistributed error is <strong>added back</strong> to the original image, creating a corrected version where the missing color information has been encoded into perceptible channels.</p>
+<p>Sixth, <strong>forward gamma correction</strong> is applied to convert back to sRGB encoding for display.</p>
+<p>Images are resized to a maximum dimension of 800 pixels before processing to keep server response times reasonable. The corrected image is encoded as PNG bytes and returned to the client.</p>
+<h3 id="63-the-user-model">6.3 The User Model</h3>
+<p><a href="file:///c:/Users/loq/OneDrive/Desktop/New%20folder%20(5)/New%20folder%20(2)/Colaid/colaid_backend/models.py">models.py</a> defines a <code>User</code> class that extends Flask-Login's <code>UserMixin</code> to provide <code>is_authenticated</code>, <code>is_active</code>, <code>is_anonymous</code>, and <code>get_id</code> methods needed for session management. The class wraps MongoDB document operations: <code>set_password()</code> hashes using PBKDF2, <code>check_password()</code> verifies against the stored hash, and <code>to_dict()</code> serializes the user for database storage.</p>
+<hr />
+<h2 id="7-communication-deep-dive">7. Communication Deep-Dive</h2>
+<h3 id="between-phone-and-eyewear-ble-uart">Between Phone and Eyewear: BLE UART</h3>
+<p>The BLE communication follows a simple text-based protocol over the Nordic UART Service. The ESP32 sends color data as prefixed strings — <code>"CONFUSED:Vivid Red"</code> for colors the user can't distinguish and <code>"VISIBLE:Forest Green"</code> for colors they can see normally — along with TWS status updates like <code>"TWS:CONNECTED"</code> and <code>"TWS:VOL:85"</code>.</p>
+<p>The phone sends commands as plain text strings. The CVD type can be sent either as a full word (<code>"protanopia"</code>) or a single legacy character (<code>"P"</code>), providing backward compatibility with earlier firmware versions. Audio control, calibration, and TWS management each have dedicated command keywords.</p>
+<p>Every incoming BLE command is acknowledged with a short buzzer chirp on the eyewear, giving the user haptic confirmation that their phone's instruction was received and processed.</p>
+<h3 id="between-phone-and-backend-http-rest">Between Phone and Backend: HTTP REST</h3>
+<p>The app communicates with the Flask server using standard HTTP. Authentication endpoints exchange JSON payloads and session cookies. The daltonization endpoint uses multipart form data for image upload — the image file is attached as a <code>MultipartFile</code> with the defect type specified as a form field. The server returns raw PNG bytes, which the app can display directly as an <code>Image.memory()</code> widget.</p>
+<hr />
+<h2 id="8-end-to-end-user-flows">8. End-to-End User Flows</h2>
+<h3 id="first-time-experience">First-Time Experience</h3>
+<p>A new user installs the app, opens it, and is greeted by a clean login screen with options for Google Sign-In, email registration, or guest access. After authenticating, they land on the Home Dashboard, which prominently suggests taking the Ishihara Color Vision Test.</p>
+<p>The user starts the test and is shown 12 color plates in random order, typing what number they see in each. After completing the test, the app analyzes their errors, determines their CVD type, and immediately applies the appropriate color correction profile to all features — camera filters, saved settings, and, if the eyewear is connected, the confusion detection algorithm on the glasses.</p>
+<p>The app then prompts the user to connect their smart eyewear. They navigate to the Eyewear page, the app scans for nearby BLE devices, and they tap on "Colaid" to connect. A cheerful ascending triad sounds from the glasses, confirming the connection. From this moment on, the eyewear is continuously monitoring colors in the environment and alerting the user to any that their specific CVD type would make hard to distinguish.</p>
+<h3 id="daily-wearable-use">Daily Wearable Use</h3>
+<p>As the user goes about their day wearing the Colaid glasses, the color sensor continuously samples the environment. The firmware reads five samples, averages them, applies calibration, converts to HSV, classifies the color, checks for CVD confusion, and — if a problematic color is stably detected — fires severity-appropriate buzzer alerts and sends the color data to the phone via BLE.</p>
+<p>The phone's BLE service receives the <code>"CONFUSED:Red"</code> notification, and if the user has TWS earphones paired, they hear "Warning. Red. This color may be hard to distinguish" spoken directly into their ears. For non-problematic colors, they hear just the color name — "Green" — as brief confirmation.</p>
+<p>If the user wants more detail, they can open the app and see the most recent color readings in the UI. They can also aim their phone's camera at something and see it with real-time color correction applied, tap on any part of the image to identify the exact color, or take a photo and send it to the backend for full Brettel/Viénot daltonization with the before-and-after comparison slider.</p>
+<h3 id="calibration">Calibration</h3>
+<p>At any time, the user can recalibrate the color sensor. They point the sensor at a white surface (a sheet of paper works well), then trigger calibration from the app. The firmware takes ten readings, computes per-channel correction multipliers, and plays a rising three-tone confirmation. From that point on, all color readings are adjusted by the new calibration values, compensating for changes in ambient lighting, sensor aging, or surface distance.</p>
+<hr />
+<h2 id="9-technology-stack">9. Technology Stack</h2>
+<p>The project draws on technologies across embedded systems, mobile development, and cloud computing. The embedded tier runs Arduino C++ on the ESP32 with the BLE (NimBLE) and optional A2DP Bluetooth stacks, interfacing with the Adafruit TCS34725 library for I2C sensor communication and the ESP32's LEDC peripheral for PWM buzzer control. The mobile tier uses Flutter 3.x with Dart, Provider for state management, Firebase for Google authentication, and a suite of packages including <code>flutter_blue_plus</code> for BLE, <code>flutter_tts</code> for speech, <code>camera</code> for live video, and <code>shared_preferences</code> for local persistence. The backend tier runs Python 3 with Flask, OpenCV and NumPy for image processing, PyMongo for MongoDB Atlas access, and Flask-Login with Werkzeug PBKDF2 for secure authentication.</p>
+<hr />
+<h2 id="10-why-we-made-these-design-choices">10. Why We Made These Design Choices</h2>
+<p>The three-tier architecture was chosen deliberately. Color sensing and immediate alerts need to happen in real time with zero latency, so they live on the eyewear itself — no network dependency for safety-critical feedback. Image daltonization, on the other hand, involves heavy matrix algebra over millions of pixels; offloading this to a server keeps the phone responsive and battery-friendly. The mobile app bridges both worlds, providing the UI, managing connections, and adding features like TTS that neither the server nor the glasses can provide alone.</p>
+<p>HSV was chosen over RGB for CVD confusion detection because hue directly maps to positions on the color wheel, making it natural to define confusion zones as hue ranges. Trying to express the same logic in RGB coordinates would require complex irregular boundaries that are hard to tune and maintain.</p>
+<p>The stability filtering (requiring 3 out of 5 consistent readings) prevents buzzer spam from noisy sensor readings. Without it, a borderline color hovering between "Red" and "Red-Orange" would trigger alerts on every cycle — annoying and useless. With it, the user gets one clear alert per genuine color encounter.</p>
+<p>Severity-based feedback was inspired by automotive warning systems: a single gentle beep for "be aware," two beeps for "pay attention," and three urgent beeps for "this is critical." Over time, users develop an intuitive sense of how much to trust the color they're seeing, without needing to look at their phone.</p>
+<p>The singleton BLE service pattern ensures connection stability across page navigations. If the BLE connection were tied to a widget lifecycle, navigating away from the eyewear page would drop the connection. The singleton persists across the entire app lifecycle.</p>
+<p>Client-side ColorFilter for live camera preview versus server-side daltonization for static images reflects a latency-versus-accuracy tradeoff. The GPU-accelerated 4×5 matrix runs at 60fps but is a linear approximation; the backend's full Brettel/Viénot pipeline is mathematically exact but requires a network round trip.</p>
+<hr />
+<h2 id="11-project-scale">11. Project Scale</h2>
+<p>The project comprises approximately <strong>7,000+ lines of code</strong> across three languages: 1,669 lines of C++ firmware, roughly 5,000+ lines of Dart/Flutter UI and services, and approximately 350 lines of Python backend logic. It integrates 14 Flutter package dependencies, two Firebase services, the ESP32's dual Bluetooth stack (BLE + Classic A2DP), two different color sensor hardware options, and a MongoDB Atlas cloud database — making it a genuinely full-stack, cross-platform, hardware-software integrated assistive technology system.</p>
+<div class="footer">
+  COLAID — Color Aid for the Visually Different &nbsp;|&nbsp; Project Exhibition Documentation &nbsp;|&nbsp; 2026
+</div>
+</body>
+</html>
